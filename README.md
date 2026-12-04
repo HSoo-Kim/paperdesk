@@ -2,6 +2,8 @@
 
 <div align="center">
 
+<img src="docs/images/paperdesk-icon.png" width="96" height="96" alt="PaperDesk 앱 아이콘">
+
 # PaperDesk
 
 **내 PC에만 저장하고 읽는 로컬 논문 서재. 매일 들어오는 요약부터 원문 PDF 정독, 메모, AI 질문, 모바일 읽기까지 한 곳에서.**
@@ -23,7 +25,11 @@ PaperDesk는 Windows용 로컬 논문 서재 앱입니다. 내 PC(`127.0.0.1`)�
 >
 > 직접 압축을 풀고 폴더·예약을 일일이 설정하지 않아도, OpenBot 에이전트에게 아래 문장 한 줄만 보내면 설치부터 매일 논문 수집·주간 추천 예약까지 대화로 끝납니다.
 >
-> 1. **OpenBot을 설치한다** — [OpenBot 릴리스 페이지](https://github.com/nightly-labs/openbot/releases)에서 Windows 설치 파일을 내려받아 실행합니다.
+> 1. **OpenBot을 설치한다** — 이 PC에서 파일 다운로드와 프로그램 실행이 가능한 AI 에이전트에게 아래 문장을 보내 설치를 맡기거나, [OpenBot 공식 릴리스](https://github.com/nightly-labs/openbot/releases)에서 Windows 설치 파일을 직접 받습니다.
+>
+> ```text
+> https://github.com/nightly-labs/openbot/releases 에서 내 Windows PC에 맞는 공식 OpenBot 설치 파일을 찾아 설치해 줘. 설치 중 Windows 승인이나 로그인이 필요하면 내가 직접 할 수 있게 알려 줘.
+> ```
 > 2. **OpenBot에서 기본 에이전트를 하나 만든다** — 모델은 **본인 GPT(Codex) 또는 Claude 구독**을 선택합니다.
 > 3. **아래 문장을 그대로 복사해 그 에이전트에게 보낸다:**
 >
@@ -37,9 +43,17 @@ PaperDesk는 Windows용 로컬 논문 서재 앱입니다. 내 PC(`127.0.0.1`)�
 
 ---
 
-## 스크린샷 (준비 중)
+## 앱 화면
 
-개인 서재 자료가 포함되지 않은 공개용 샘플 스크린샷은 [`docs/images/README.md`](docs/images/README.md) 목록에 따라 추가할 예정입니다.
+**홈** · 날짜별 논문 브리핑과 즐겨찾기를 한곳에서 봅니다.
+
+![PaperDesk 홈 화면: 왼쪽 탐색 메뉴, 논문 캘린더와 오늘의 데모 논문](docs/images/overview-ko.png)
+
+**정독** · 왼쪽에서 요약·표·수식을 읽고, 오른쪽에서 원문 PDF를 확인합니다.
+
+![PaperDesk 정독 화면: 왼쪽의 요약·계산량 비교표와 오른쪽의 PDF 뷰어](docs/images/reader-split-ko.png)
+
+두 화면 모두 데모 논문으로 촬영했습니다.
 
 ## 핵심 기능
 

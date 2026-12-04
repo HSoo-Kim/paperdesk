@@ -2,6 +2,8 @@
 
 <div align="center">
 
+<img src="docs/images/paperdesk-icon.png" width="96" height="96" alt="PaperDesk app icon">
+
 # PaperDesk
 
 **A local-first research paper library on your PC. Daily briefs, PDF reading with figure/table/formula summaries, personal notes, AI Q&A, and mobile reading in one place.**
@@ -23,7 +25,11 @@ PaperDesk is a local-first Windows research library that runs strictly on `127.0
 >
 > Instead of manually extracting archives and wiring up folders and schedules, paste one prompt into an OpenBot agent and answer its setup questions.
 >
-> 1. **Install OpenBot** — Download and run the Windows installer from the [OpenBot Releases page](https://github.com/nightly-labs/openbot/releases).
+> 1. **Install OpenBot** — If your AI agent can download files and run programs on your PC, give it the prompt below. Otherwise, download the Windows installer from the [official OpenBot Releases page](https://github.com/nightly-labs/openbot/releases).
+>
+> ```text
+> Find the official OpenBot installer for my Windows PC at https://github.com/nightly-labs/openbot/releases and install it. If Windows asks for approval or you reach a sign-in screen, let me handle it.
+> ```
 > 2. **Create a default agent in OpenBot** — Choose your own **GPT (Codex) or Claude subscription** as the model.
 > 3. **Copy and paste this exact prompt to that agent:**
 >
@@ -37,9 +43,17 @@ PaperDesk is a local-first Windows research library that runs strictly on `127.0
 
 ---
 
-## Screenshots (Planned)
+## Screenshots
 
-Clean public screenshots using synthetic, non-personal sample data are tracked in [`docs/images/README.md`](docs/images/README.md).
+**Home** · Browse daily paper briefs and find your favorites from the sidebar.
+
+![PaperDesk home with sidebar navigation, a paper calendar, and today's demo papers](docs/images/overview-ko.png)
+
+**Reader** · Read a paper's summary, tables, and formulas alongside the PDF.
+
+![PaperDesk split reader with a summary and comparison table on the left and the PDF viewer on the right](docs/images/reader-split-ko.png)
+
+Both screenshots use synthetic demo papers.
 
 ## Key Capabilities
 
