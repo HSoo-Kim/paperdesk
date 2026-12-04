@@ -1,0 +1,125 @@
+[한국어](README.md) | English
+
+<div align="center">
+
+# PaperDesk
+
+**A local-first research paper library on your PC. Daily briefs, PDF reading with figure/table/formula summaries, personal notes, AI Q&A, and mobile reading in one place.**
+
+<p>
+  <a href="https://github.com/HSoo-Kim/paperdesk/releases/latest"><img src="https://img.shields.io/github/v/release/HSoo-Kim/paperdesk?style=for-the-badge&label=Release&color=007ec6" alt="Latest release" /></a>
+  <a href="https://github.com/HSoo-Kim/paperdesk/releases"><img src="https://img.shields.io/github/downloads/HSoo-Kim/paperdesk/total?style=for-the-badge&label=Downloads&color=1E90FF" alt="Total downloads" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-3DA639?style=for-the-badge" alt="License MIT" /></a>
+</p>
+
+</div>
+
+PaperDesk is a local-first Windows research library that runs strictly on `127.0.0.1`. It brings together daily and weekly paper briefs delivered by OpenBot alongside your own PDFs—featuring a built-in PDF viewer with figure/table/formula summaries, Paper Search (`논문 검색`), Favorites (`즐겨찾기`), categories, a calendar view, Folder Organizer (`폴더 정리`), personal-subscription AI Q&A (`AI와 이해하기`), and optional mobile reading over Tailscale.
+
+---
+
+> [!TIP]
+> ### Install with OpenBot (easiest)
+>
+> Instead of manually extracting archives and wiring up folders and schedules, paste one prompt into an OpenBot agent and answer its setup questions.
+>
+> 1. **Install OpenBot** — Download and run the Windows installer from the [OpenBot Releases page](https://github.com/nightly-labs/openbot/releases).
+> 2. **Create a default agent in OpenBot** — Choose your own **GPT (Codex) or Claude subscription** as the model.
+> 3. **Copy and paste this exact prompt to that agent:**
+>
+> ```text
+> Read integrations/openbot/INSTALL_AGENT_PROMPT.md in https://github.com/HSoo-Kim/paperdesk, install PaperDesk following those instructions, and set up my daily paper collection and weekly recommendations. Ask me the required setup questions first before creating any schedules.
+> ```
+>
+> 4. **Answer the agent's questions** — Confirm your storage folder, institutional PDF download preference, research topics, journals, and schedule times, and the agent completes the installation and schedules for you.
+>
+> See [`docs/OPENBOT_SETUP.en.md`](docs/OPENBOT_SETUP.en.md) for detailed instructions and model guidance.
+
+---
+
+## Screenshots (Planned)
+
+Clean public screenshots using synthetic, non-personal sample data are tracked in [`docs/images/README.md`](docs/images/README.md).
+
+## Key Capabilities
+
+| Feature | What it does |
+|---|---|
+| **Daily collection & weekly recommendations** | Receive daily detailed summaries and weekly recommendations from OpenBot via the local `inbox/` contract, browsable by date and calendar. Re-deliveries never overwrite your notes. |
+| **PDF reader with figure, table & formula summaries** | Built-in offline PDF.js viewer and KaTeX math rendering. Click citations or figure/table references to jump directly to the source page and attach paragraph-level personal notes. |
+| **Paper Search & categorized saving** | Search academic papers by keyword, title, or DOI (`논문 검색`), inspect abstracts, and save PDFs directly into `<storage root>/<category>/`. |
+| **Institutional PDF download (optional)** | Asked on first launch (default: on). Downloads articles your institution subscribes to through your own signed-in browser session, strictly within your own entitlement. |
+| **Favorites, categories, calendar & folder organizer** | Pin key papers in the `즐겨찾기` sidebar tab, group by category or journal, browse by calendar date, and reconcile library categories with disk folders in `폴더 정리`. |
+| **AI Q&A ("AI와 이해하기")** | Bring your own subscription—manual copy-and-open handoff to official ChatGPT or Claude sites, safety-verified Codex CLI, or optional local CLI. No shared accounts, no API-key proxy. |
+| **Mobile reading (optional, Tailscale)** | Off by default. Supports system-tray always-on mode, trusted device management, and read-only mobile reading over Tailscale HTTPS with QR/one-time pairing and explicit PC approval. |
+| **Signed, rollback-safe updates** | Verifies detached Ed25519 signatures from `HSoo-Kim/paperdesk` Releases, runs a pre-cutover runtime check, rolls back automatically on failure, and preserves all user data. |
+
+## Using with OpenBot (Recommended)
+
+PaperDesk intentionally has no built-in scheduler and is designed to pair with **OpenBot**:
+
+- **Plain-language schedules you can keep refining**: Ask OpenBot in plain language to adjust keywords, journals, summary depth, or run times, and future scheduled runs follow automatically.
+- **Standalone works too**: Without OpenBot, PaperDesk remains fully usable for manual PDF imports, Paper Search, PDF reading, notes, AI Q&A, and mobile reading.
+- See [`docs/OPENBOT_SETUP.en.md`](docs/OPENBOT_SETUP.en.md) and [`OPENBOT.md`](OPENBOT.md) for details.
+
+## Install & Quick Start (Manual)
+
+### Requirements
+
+- **OS**: Windows 10 (2004 or later) or Windows 11 (64-bit)
+- **Python 3.12**: Install Python 3.12 (64-bit) from [python.org](https://www.python.org/downloads/windows/). Standard library only—no `pip install` needed.
+- **Microsoft Edge WebView2 Runtime**: Pre-installed on Windows 11 and updated Windows 10 (automatically falls back to an Edge/Chrome `--app` window if unavailable).
+- **Tailscale (optional)**: Only needed if you want mobile reading over a private tailnet ([`docs/MOBILE_READING.md`](docs/MOBILE_READING.md)).
+- **Local PDF extractor (optional)**: An optional, separately installed component for deep figure/table/formula extraction. It is **not** bundled in PaperDesk release ZIPs.
+
+### Steps
+
+1. Download `PaperDesk-0.1.0-win-x64.zip` from [GitHub Releases](https://github.com/HSoo-Kim/paperdesk/releases/latest).
+2. Extract it to a local folder (for example, `%LOCALAPPDATA%\Programs\PaperDesk` or `D:\Apps\PaperDesk`).
+3. Double-click `PaperDesk.exe`.
+   - **Windows SmartScreen note**: `PaperDesk.exe` does not have a Windows code signature, so SmartScreen may warn on first launch. Verify that the archive came from the official release and check its SHA-256 before running it.
+4. *(Optional)* Create Start Menu and Desktop shortcuts from PowerShell in the extracted folder:
+   ```powershell
+   .\PaperDesk.exe --install-shortcuts
+   ```
+5. On first run, confirm whether to enable institutional PDF downloads via your own signed-in browser (recommended choice: enabled). You can change the paper storage folder under library settings. The default is `%USERPROFILE%\Documents\PaperDesk\papers`; no sync service is required.
+
+## Data & Privacy
+
+- **Local-only by default**: The desktop server binds strictly to `127.0.0.1` with no cloud backend and no telemetry.
+- **Clean storage separation**:
+  - **PDF storage root**: Defaults to `%USERPROFILE%\Documents\PaperDesk\papers` for new installs (`PAPERDESK_PDF_ROOT` overrides it; existing installs keep their configured root).
+  - **Library state, notes & settings**: Stored in `%LOCALAPPDATA%\PaperDesk` (`PAPERDESK_DATA_DIR`) for packaged installs, preserved across updates.
+- **Personal subscriptions & authorized access only**: PaperDesk never shares accounts, collects API keys, or proxies credentials. AI Q&A uses only your own subscription, and downloaded PDFs are strictly for personal reading within your own institutional or open-access entitlements.
+
+## Updates
+
+Check and apply updates from the version button at the bottom-left of the sidebar or **서재 편집 → 버전 및 업데이트**.
+
+- Releases from `HSoo-Kim/paperdesk` are verified with a detached Ed25519 signature (`update-manifest.json` + `update-manifest.json.sig`) against a pinned public key.
+- Unsigned bundles and downgrades are rejected; failed upgrades roll back automatically without touching user data.
+- See [`docs/UPDATES_AND_RELEASES.md`](docs/UPDATES_AND_RELEASES.md) for details.
+
+## Uninstall
+
+1. Remove shortcuts:
+   ```powershell
+   .\PaperDesk.exe --remove-shortcuts
+   ```
+   *(Source checkout: `.\install-shortcuts.ps1 -Remove`)*
+2. Delete the PaperDesk application folder.
+3. *(Optional)* Delete `%LOCALAPPDATA%\PaperDesk` (or your `PAPERDESK_DATA_DIR`) to remove notes and settings. Your PDF storage folder is never deleted.
+
+## License
+
+PaperDesk is licensed under the [MIT License](LICENSE).
+
+- Bundled client-side libraries (`pdf.js`, `KaTeX`) and `PaperDesk.exe` dependencies (Microsoft Edge WebView2 SDK loader and permissive Rust crates) are listed in [`docs/THIRD_PARTY_NOTICES.md`](docs/THIRD_PARTY_NOTICES.md).
+- **Optional PDF extractor (`extractor/`)**: Excluded from PaperDesk release archives (`tools/release_manifest.json` / `tools/lab_dist_manifest.json`). If installed separately by the user, its dependencies carry their own licenses (PyMuPDF / pymupdf4llm: AGPL-3.0 or Artifex Commercial License; MinerU: MinerU Open Source License).
+
+## Credits
+
+- [PDF.js](https://mozilla.github.io/pdf.js/) (Apache-2.0) — offline PDF rendering
+- [KaTeX](https://katex.org/) (MIT) — offline math rendering
+- [webview2-com](https://github.com/wravery/webview2-rs) (MIT) & Microsoft Edge WebView2 SDK — native Windows desktop host
+- [OpenBot](https://github.com/nightly-labs/openbot) — local agent workspace for automated daily/weekly paper routines

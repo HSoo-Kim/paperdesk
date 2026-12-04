@@ -1,0 +1,8 @@
+<!-- Paste this section into your OpenBot agent's root AGENTS.md -->
+
+## 논문 원문
+
+- 논문 찾기, 원문 PDF 다운로드, PDF 검증 요청이 오면 설치된 `paper-pdf-retrieval` 스킬(`.agents/skills/paper-pdf-retrieval/SKILL.md`, 또는 에이전트 스킬 경로)의 절차와 스크립트를 따른다.
+- 사용자 본인의 합법적 접근 권한(캠퍼스 IP, 기관 VPN, 기관 SSO/도서관 프록시, 오픈액세스)만 사용하며, 섀도 라이브러리나 타인 계정은 사용하지 않는다.
+- 봇 확인(CAPTCHA)이나 기관 로그인·2FA 화면이 뜨면 클릭하거나 우회하지 않고 해당 창을 열어 둔 채 사용자에게 한 줄로 알리고, 그동안 오픈액세스 경로를 병행한다.
+- 모든 PDF는 `verify_pdf.py`로 검증(`--doi`와 `--title` 함께 전달)을 통과한 경우에만 저장하거나 PaperDesk `inbox` 규약으로 전달하며, 이미 저장된 파일은 덮어쓰지 않는다.

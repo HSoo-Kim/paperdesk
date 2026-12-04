@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "kind": "weekly",
+  "date": "2026-12-03",
+  "runId": "openbot-example-2026-12-03-weekly-0900",
+  "source": "OpenBot",
+  "papers": [
+    {
+      "title": "SparseGraphFormer: Linear-Time Attention for Large-Scale Graph Representation Learning",
+      "topic": "머신러닝",
+      "year": 2025,
+      "journal": "Journal of Machine Learning Research",
+      "doi": "10.1000/jmlr.2025.000001",
+      "url": "https://doi.org/10.1000/jmlr.2025.000001",
+      "pdfPath": "머신러닝/2025_SparseGraphFormer.pdf",
+      "rank": 1,
+      "reason": "일일 상세 요약과 중복 출현 예시 — 동일 DOI/제목으로 병합되며 사용자 메모와 기존 상세 요약을 덮어쓰지 않습니다.",
+      "tags": [
+        "머신러닝",
+        "주간추천"
+      ],
+      "summary": ""
+    },
+    {
+      "title": "Self-Supervised Spectral Representation for Multi-Modal Visual Understanding",
+      "topic": "컴퓨터 비전",
+      "year": 2025,
+      "journal": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+      "doi": "10.1000/tpami.2025.000003",
+      "url": "https://doi.org/10.1000/tpami.2025.000003",
+      "pdfPath": "",
+      "rank": 2,
+      "reason": "다중 모달 시각 표현의 자기지도 사전학습과 평가 지표를 체계적으로 정리해 방법론 참고 가치가 높음",
+      "tags": [
+        "컴퓨터 비전",
+        "자기지도 학습"
+      ],
+      "summary": ""
+    }
+  ]
+}

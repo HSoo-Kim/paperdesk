@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "kind": "daily",
+  "date": "2026-12-03",
+  "runId": "openbot-example-2026-12-03-daily-0900",
+  "source": "OpenBot",
+  "papers": [
+    {
+      "title": "SparseGraphFormer: Linear-Time Attention for Large-Scale Graph Representation Learning",
+      "topic": "머신러닝",
+      "year": 2025,
+      "journal": "Journal of Machine Learning Research",
+      "doi": "10.1000/jmlr.2025.000001",
+      "url": "https://doi.org/10.1000/jmlr.2025.000001",
+      "authors": [
+        "A. Kim",
+        "B. Park"
+      ],
+      "pdfPath": "머신러닝/2025_SparseGraphFormer.pdf",
+      "rank": 1,
+      "reason": "대규모 그래프에서 선형 시간 어텐션을 달성하면서 장거리 의존성을 정량 검증함",
+      "tags": [
+        "머신러닝",
+        "그래프 신경망",
+        "어텐션"
+      ],
+      "summary": "### 0. 핵심 브리핑\n대규모 그래프에서 희소 구조화 어텐션으로 계산 복잡도를 선형으로 줄이면서 정확도를 유지하는 예시 요약입니다.\n\n### 1. 연구 질문\n노드 수가 수백만 개인 그래프에서 전체 어텐션의 제곱 복잡도 병목 없이 장거리 구조 정보를 학습할 수 있는가?\n\n### 2. 핵심 방법\n- 계층적 클러스터링으로 전역 요약 토큰을 생성\n- 지역 이웃 어텐션과 전역 희소 어텐션을 병렬 결합\n\n### 3. 확인된 발견\n- 대규모 벤치마크에서 기존 그래프 트랜스포머 대비 메모리 사용량 감소 보고(원문 표 확인 필요)\n\n### 4. 한계 및 주의점\n- 동적 그래프 갱신 비용은 제한적으로 평가됨\n\n### 5. 정독할 이유\n- 희소 어텐션 블록 설계가 다른 대규모 구조 데이터에도 폭넓게 응용 가능함\n\n### 6. 연구자 메모\n- 테스트용 합성 예시 데이터이며, `inbox/`에 자동 설치되지 않습니다."
+    },
+    {
+      "title": "Calibrated Retrieval-Augmented Generation for Long-Document Question Answering",
+      "topic": "자연어 처리",
+      "year": 2024,
+      "journal": "Transactions of the Association for Computational Linguistics",
+      "doi": "10.1000/tacl.2024.000002",
+      "url": "https://doi.org/10.1000/tacl.2024.000002",
+      "authors": [
+        "C. Lee",
+        "D. Choi"
+      ],
+      "pdfPath": "자연어 처리/2024_Calibrated_RAG.pdf",
+      "rank": 2,
+      "reason": "긴 문서 질의응답에서 근거 보정과 환각 감소 효과를 체계적으로 비교함",
+      "tags": [
+        "자연어 처리",
+        "검색 증강 생성",
+        "신뢰도 보정"
+      ],
+      "summary": "### 0. 핵심 브리핑\n긴 문서 기반 질의응답에서 검색 근거의 신뢰도를 보정해 오답을 줄이는 방법을 다룬 예시 요약입니다.\n\n### 1. 연구 질문\n검색된 문단의 관련성이 낮을 때 생성 모델이 근거 없는 답을 내놓는 문제를 어떻게 탐지하고 억제할 수 있는가?\n\n### 2. 확인된 발견\n- 근거 일치 점수와 보정 임계값 조합별 정확도·기권률 비교\n\n### 3. 정독할 이유\n- 문서 근거 검증과 인용 표시 파이프라인 설계에 바로 참고 가능"
+    }
+  ]
+}
