@@ -26,6 +26,14 @@ PaperDesk intentionally has no built-in scheduler. Pairing it with an **OpenBot*
   - Unattended scheduled runs and the bundled skills (`paperdesk-handoff`, `paper-pdf-retrieval`) are designed and verified for GPT (Codex) and Claude agents.
   - **Do not assign Gemini** to the unattended collection schedule.
 
+### Optional: delegate summary writing to agy
+
+With the [`paperdesk-agy`](../integrations/openbot/paperdesk-agy/README.en.md) kit, the main agent only selects papers, saves PDFs and checks results. The Antigravity CLI (`agy`) handles extraction, drafting, PDF verification and PaperDesk delivery.
+
+- **You set both models yourself.** PaperDesk does not choose them.
+- **Main agent**: choose it in OpenBot. **Claude is recommended.**
+- **agy (writer sub-agent)**: set `PDAGY_MODEL` (default `gemini-4-neon-high`). Because the main agent re-checks and reports every result, a Gemini-family model is fine in this sub-agent role.
+
 ---
 
 ## 3. Copy-Paste the Installer Prompt

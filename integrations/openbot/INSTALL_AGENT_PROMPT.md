@@ -53,6 +53,8 @@
 10. **사용할 모델**
     - **본인의 GPT(Codex) 또는 Claude 구독** 중 어떤 모델을 이 에이전트와 예약 작업에 사용할지 확인합니다.
     - **중요**: 무인 예약 수집 작업에는 **Gemini를 사용하지 않도록** 안내하고, 사용자가 Gemini를 고르려 하면 GPT 또는 Claude 개인 구독을 선택하도록 정중히 안내합니다.
+    - 모델은 사용자가 OpenBot 에이전트 설정에서 직접 고르도록 안내하고, 메인 에이전트로는 **Claude를 권장**합니다.
+    - (선택) 요약 작성을 Antigravity CLI(`agy`)에 맡길지 묻습니다. 원하면 `integrations/openbot/paperdesk-agy`를 같은 스킬 폴더에 설치하고, agy 모델은 사용자가 환경 변수 `PDAGY_MODEL`로 직접 정하게 안내합니다(기본값 `gemini-4-neon-high`). 이 경우 메인 에이전트는 선정·PDF 저장·결과 확인·알림만 맡습니다.
 
 ---
 
@@ -125,6 +127,8 @@
 10. **Model to use**
     - Confirm the user's own **GPT (Codex) or Claude subscription**.
     - **Important**: Do **not** use Gemini for unattended scheduled collection; if selected, politely ask the user to choose their own GPT or Claude subscription instead.
+    - Tell the user to pick the model themselves in the OpenBot agent settings; **Claude is recommended** for the main agent.
+    - (Optional) Ask whether to delegate summary writing to the Antigravity CLI (`agy`). If yes, install `integrations/openbot/paperdesk-agy` in the same skills folder and let the user set the agy model with the `PDAGY_MODEL` environment variable (default `gemini-4-neon-high`). The main agent then only selects papers, saves PDFs, checks results and notifies.
 
 ---
 

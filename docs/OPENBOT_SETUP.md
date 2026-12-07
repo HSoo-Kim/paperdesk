@@ -26,6 +26,14 @@ PaperDesk는 앱 안에 자체 스케줄러를 두지 않습니다. 대신 **Ope
   - 무인 예약 수집과 스킬 실행(`paperdesk-handoff`, `paper-pdf-retrieval`)은 GPT(Codex)와 Claude 환경을 기준으로 설계·검증되었습니다.
   - **Gemini는 무인 예약 수집 에이전트로 사용하지 마세요.**
 
+### 선택: 요약 작성을 agy에 맡길 때
+
+[`paperdesk-agy`](../integrations/openbot/paperdesk-agy/README.md) 키트를 쓰면 메인 에이전트는 논문 선정과 PDF 저장, 결과 확인만 맡습니다. 추출, 초안, 원문 대조, PaperDesk 전달은 Antigravity CLI(`agy`)가 맡습니다.
+
+- 두 모델 모두 **사용자가 직접 설정**합니다. PaperDesk가 모델을 정하지 않습니다.
+- **메인 에이전트**: OpenBot에서 고릅니다. **Claude를 권장합니다.**
+- **agy(서브 작성자)**: 환경 변수 `PDAGY_MODEL`로 정합니다(기본값 `gemini-4-neon-high`). 메인 에이전트가 결과를 다시 확인하고 알리는 구조라, 여기서는 Gemini 계열 모델을 서브 작성자로 쓸 수 있습니다.
+
 ---
 
 ## 3. 설치·예약 프롬프트 복사해 보내기
