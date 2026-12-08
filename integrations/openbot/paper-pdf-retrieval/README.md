@@ -11,6 +11,7 @@ paper-pdf-retrieval/
 ├── SKILL.md                  # OpenBot 에이전트용 영문 실행 지침
 ├── README.md                 # 사용자 안내서 (한국어)
 ├── README.en.md              # 사용자 안내서 (English)
+├── CHECK_ACCESS.md           # 설치 후 구독 논문 접근 점검 프롬프트 (한국어·English)
 ├── install_skill.ps1         # (선택) 에이전트 스킬 폴더 복사 및 SHA-256 검증 스크립트
 └── scripts/
     ├── browser_fetch_pdf.py  # 브라우저 기반 PDF 수집기 (Chrome 우선, CDP/Ego/Downloads)
@@ -69,13 +70,30 @@ paper-pdf-retrieval/
 
 최신 Chrome은 보안상 기본 사용자 프로필에 대한 원격 디버깅(`--remote-debugging-port`)을 거부합니다. 따라서 이 스킬은 사용자의 일상 브라우징 프로필을 건드리지 않는 **전용 프로필 폴더**(`<스킬 데이터 폴더>/browser-profile`)를 사용합니다.
 
-교외에서 기관 SSO나 도서관 프록시 로그인이 필요하면 최초 1회 아래 명령으로 전용 브라우저 창을 열어 로그인해 두세요.
+이 전용 프로필은 처음에 로그인·쿠키가 비어 있습니다. 평소 쓰는 브라우저에서 학교 로그인이 되어 있어도 이 창에는 이어지지 않습니다.
+
+- **학교 망(캠퍼스 유선·와이파이)에서 쓰는 경우**: 대개 학교 IP로 구독이 인정되므로 로그인은 필요 없습니다. 아래 명령으로 전용 창을 열고 유료 저널 논문 페이지 하나(예: ScienceDirect, IEEE Xplore)에 들어가 학교 이름의 접근 표시가 보이는지 확인하세요. 쿠키 동의나 사람 확인 화면이 나오면 직접 한 번 처리해 두면 됩니다.
+- **학교 밖에서도 쓰는 경우**: 최초 1회 학교 도서관 로그인 주소(또는 도서관 프록시 주소)로 창을 열어 직접 로그인해 두세요.
 
 ```powershell
-python scripts/browser_fetch_pdf.py login --url "https://scholar.google.com/"
+python scripts/browser_fetch_pdf.py login --url "<학교 도서관 로그인 또는 프록시 주소>"
 ```
 
-원하는 도서관 프록시나 출판사 로그인 주소를 `--url`에 넣어도 됩니다. 한 번 로그인해 두면 이후 `browser_fetch_pdf.py` 실행 시 해당 세션 쿠키를 재사용합니다.
+`--url`을 빼면 Google Scholar가 열립니다. 한 번 로그인해 두면 이후 `browser_fetch_pdf.py` 실행 시 해당 세션 쿠키를 재사용합니다.
+
+### 오픈액세스본만 받아질 때
+
+유료 저널은 하나도 안 받아지고 arXiv·오픈액세스본만 받아진다면 대개 아래 중 하나입니다.
+
+| 증상(결과 코드) | 흔한 원인 | 대처 |
+|---|---|---|
+| 브라우저 경로를 아예 시도하지 않음 | 에이전트가 오픈액세스부터 찾고 끝냄 | 유료 저널은 먼저 `browser_fetch_pdf.py`로 시도하고, 오픈액세스로 대신하면 결과 코드를 알리도록 `AGENTS.md`에 적어 둡니다(`AGENTS.snippet.md` 참고). |
+| `no_entitlement` | 학교 망 밖에서 실행됐거나, 학교가 그 저널을 구독하지 않음 | 학교 망 연결을 확인합니다. 학교 밖이면 위의 도서관 로그인을 해 둡니다. |
+| `challenge` | 새 전용 프로필이라 출판사가 사람 확인을 요구함 | 열린 창에서 사용자가 직접 한 번 통과시킵니다. 같은 출판사는 이후 대체로 다시 묻지 않습니다. 에이전트는 클릭하지 않습니다. |
+| `needs_login` | 학교 SSO·프록시 로그인이 필요함 | 열린 창에서 사용자가 직접 로그인합니다. |
+| `error` | Chrome을 찾지 못했거나 창을 띄우지 못함 | `python scripts/browser_fetch_pdf.py detect`로 감지 결과를 확인하고 `--driver` 또는 `--browser-path`를 지정합니다. |
+
+이미 설치한 뒤 점검하려면 [`CHECK_ACCESS.md`](CHECK_ACCESS.md)의 프롬프트를 OpenBot 에이전트에게 그대로 주세요.
 
 ---
 

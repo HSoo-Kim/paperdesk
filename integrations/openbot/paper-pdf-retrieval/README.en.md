@@ -11,6 +11,7 @@ paper-pdf-retrieval/
 ├── SKILL.md                  # Agent-facing operational instructions (English)
 ├── README.md                 # Human-facing guide (Korean)
 ├── README.en.md              # Human-facing guide (English)
+├── CHECK_ACCESS.md           # Post-install subscribed-paper access check prompt (Korean & English)
 ├── install_skill.ps1         # Optional PowerShell installer with SHA-256 verification
 └── scripts/
     ├── browser_fetch_pdf.py  # Browser PDF fetcher (Chrome-first CDP, Ego Lite, Downloads fallback)
@@ -69,13 +70,30 @@ Run `python scripts/browser_fetch_pdf.py detect` to detect the OS default HTTPS 
 
 Recent Chrome versions refuse `--remote-debugging-port` on the default user profile. This skill therefore uses a dedicated profile directory (`<skill data dir>/browser-profile`) so your everyday browser profile is never touched.
 
-If you need institutional SSO or library proxy login, open the dedicated profile window once and sign in:
+This dedicated profile starts with no sign-ins or cookies. Being signed in to your library in your everyday browser does not carry over to it.
+
+- **On the campus network (wired or Wi-Fi)**: the campus IP usually grants access, so no sign-in is needed. Open the dedicated window with the command below, visit one paywalled article page (e.g., ScienceDirect, IEEE Xplore), and confirm the institution's access banner appears. If a cookie consent or human-verification page appears, handle it yourself once.
+- **Off campus as well**: open the window once at your library login (or library proxy) URL and sign in yourself.
 
 ```powershell
-python scripts/browser_fetch_pdf.py login --url "https://scholar.google.com/"
+python scripts/browser_fetch_pdf.py login --url "<your library login or proxy URL>"
 ```
 
-You can pass your library proxy or publisher login URL to `--url`. Subsequent runs reuse that session automatically.
+Without `--url`, Google Scholar opens. Subsequent runs reuse that session automatically.
+
+### When Only Open-Access Copies Download
+
+If no paywalled journal article ever downloads and you only get arXiv or open-access copies, it is usually one of these:
+
+| Symptom (result code) | Common cause | Fix |
+|---|---|---|
+| Browser route never tried | The agent searched open access first and stopped there | Tell the agent in `AGENTS.md` to try `browser_fetch_pdf.py` first for paywalled articles and to report the result code when it falls back to open access (see `AGENTS.snippet.md`). |
+| `no_entitlement` | Ran off the campus network, or the institution does not subscribe to that journal | Check the campus network connection. Off campus, do the library sign-in above. |
+| `challenge` | The publisher asks a fresh dedicated profile for human verification | Pass it yourself once in the open window. The same publisher usually stops asking afterwards. The agent never clicks it. |
+| `needs_login` | Institutional SSO or proxy sign-in required | Sign in yourself in the open window. |
+| `error` | Chrome not found or the window could not launch | Check `python scripts/browser_fetch_pdf.py detect` and pass `--driver` or `--browser-path`. |
+
+To check an existing install, give your OpenBot agent the prompt in [`CHECK_ACCESS.md`](CHECK_ACCESS.md).
 
 ---
 

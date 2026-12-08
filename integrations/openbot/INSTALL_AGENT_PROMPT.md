@@ -35,7 +35,10 @@
 2. **학교·기관 구독 논문을 내 브라우저 로그인으로 자동으로 받을지 + 사용 중인 브라우저**
    - **권장: 사용(기본값 켜짐)**으로 안내합니다. 본인이 이미 로그인한 브라우저 세션과 본인 권한 범위에서만 PDF를 내려받으며, 공용 계정이나 불법 사이트는 절대 사용하지 않음을 설명합니다.
    - 현재 PC에 설치된 브라우저를 자동 감지해 보고하고, 어느 브라우저를 쓸지 확인합니다(Chrome / Edge / Ego Lite / 기타).
-   - 사용하기로 했다면 Chrome·Edge 등 Chromium 브라우저는 `paper-pdf-retrieval/scripts/browser_fetch_pdf.py login`으로 전용 프로필 창을 열어, 사용자가 학교·기관 로그인을 한 번 직접 하도록 안내합니다(비밀번호는 사용자만 입력). PaperDesk 앱의 같은 설정(`서재 편집` → 기관 구독 논문 받기)도 같은 선택으로 맞춥니다.
+   - 사용하기로 했다면 Chrome·Edge 등 Chromium 브라우저는 `paper-pdf-retrieval/scripts/browser_fetch_pdf.py login`으로 전용 프로필 창을 엽니다. 이 창은 평소 브라우저와 별개인 새 프로필이라 처음에는 로그인·쿠키가 비어 있습니다.
+     - **학교 망(캠퍼스 유선·와이파이)에서 쓰는 경우**: 대개 학교 IP로 구독이 인정되므로 로그인은 필요 없습니다. 전용 창에서 유료 저널 논문 페이지(예: ScienceDirect, IEEE Xplore) 하나를 열어 학교 이름의 접근 표시가 보이는지 확인하고, 쿠키 동의나 사람 확인 화면이 나오면 사용자가 직접 한 번 처리하게 합니다.
+     - **학교 밖에서도 쓰는 경우**: `login --url "<학교 도서관 로그인 또는 프록시 주소>"`로 열어 사용자가 학교·기관 로그인을 한 번 직접 하게 합니다(비밀번호는 사용자만 입력).
+     - 이 확인을 건너뛰면 유료 저널은 받지 못하고 오픈액세스본만 받아질 수 있다고 알려 줍니다. PaperDesk 앱의 같은 설정(`서재 편집` → 기관 구독 논문 받기)도 같은 선택으로 맞춥니다.
 3. **연구 분야, 포함/제외 키워드, 대표 논문 3~5편**
    - 핵심 관심 주제, 꼭 포함할 키워드, 걸러낼 제외 키워드, 그리고 취향 기준이 될 대표 논문 3~5편을 묻습니다.
 4. **관심 저널·학회·arXiv 분야, 피어리뷰 여부, 최근 며칠 이내 논문**
@@ -52,7 +55,7 @@
    - 수집·추천 완료 보고와 PaperDesk 링크를 받을 채널(예: OpenBot 채팅, 메신저/이메일 등 사용자가 연결한 알림 수단)을 묻습니다.
 10. **사용할 모델**
     - **본인의 GPT(Codex) 또는 Claude 구독** 중 어떤 모델을 이 에이전트와 예약 작업에 사용할지 확인합니다.
-    - **중요**: 무인 예약 수집 작업에는 **Gemini를 사용하지 않도록** 안내하고, 사용자가 Gemini를 고르려 하면 GPT 또는 Claude 개인 구독을 선택하도록 정중히 안내합니다.
+    - **중요**: 논문 수집(검색, 출판사 사이트 방문, PDF 받기)을 맡는 메인 에이전트와 예약 작업에는 **Gemini를 사용하지 않도록** 안내하고, 사용자가 Gemini를 고르려 하면 GPT 또는 Claude 개인 구독을 선택하도록 정중히 안내합니다. 이미 받아 검증한 PDF를 요약하는 서브 작성자(아래 agy)에는 Gemini 계열 모델을 써도 됩니다.
     - 모델은 사용자가 OpenBot 에이전트 설정에서 직접 고르도록 안내하고, 메인 에이전트로는 **Claude를 권장**합니다.
     - (선택) 요약 작성을 Antigravity CLI(`agy`)에 맡길지 묻습니다. 원하면 `integrations/openbot/paperdesk-agy`를 같은 스킬 폴더에 설치하고, agy 모델은 사용자가 환경 변수 `PDAGY_MODEL`로 직접 정하게 안내합니다(기본값 `gemini-4-neon-high`). 이 경우 메인 에이전트는 선정·PDF 저장·결과 확인·알림만 맡습니다.
 
@@ -109,7 +112,10 @@
 2. **Institutional PDF download via your signed-in browser + browser choice**
    - Recommend **enabled (default: on)** for papers the user's institution subscribes to, strictly via the user's own signed-in browser session and entitlements (never shared credentials or shadow libraries).
    - Auto-detect installed browsers on the machine and ask which browser the user wants to use (Chrome / Edge / Ego Lite / other).
-   - If enabled, for Chrome/Edge/other Chromium browsers run `paper-pdf-retrieval/scripts/browser_fetch_pdf.py login` to open the dedicated profile window and let the user sign in to their institution once (only the user types passwords). Match the same choice in PaperDesk (`서재 편집` → institutional download).
+   - If enabled, for Chrome/Edge/other Chromium browsers run `paper-pdf-retrieval/scripts/browser_fetch_pdf.py login` to open the dedicated profile window. This is a fresh profile separate from the user's everyday browser, so it starts with no sign-ins or cookies.
+     - **On the campus network (wired or Wi-Fi)**: the institution usually recognizes the campus IP, so no sign-in is needed. In the dedicated window, open one paywalled article page (e.g., ScienceDirect, IEEE Xplore) and confirm the institution's access banner appears; if a cookie consent or human-verification page shows up, let the user handle it once.
+     - **Off campus as well**: open `login --url "<your library login or proxy URL>"` and let the user sign in to their institution once (only the user types passwords).
+     - Tell the user that skipping this check may leave only open-access copies downloadable. Match the same choice in PaperDesk (`서재 편집` → institutional download).
 3. **Research topics, include/exclude keywords, and 3–5 representative seed papers**
    - Ask for core research areas, must-include keywords, exclude keywords, and 3–5 representative papers.
 4. **Target journals, conferences, arXiv categories, peer-review preference, and lookback window**
@@ -126,7 +132,7 @@
    - Ask where to send completion notices and PaperDesk links (e.g., OpenBot chat or another user-configured channel).
 10. **Model to use**
     - Confirm the user's own **GPT (Codex) or Claude subscription**.
-    - **Important**: Do **not** use Gemini for unattended scheduled collection; if selected, politely ask the user to choose their own GPT or Claude subscription instead.
+    - **Important**: Do **not** use Gemini for the main agent or scheduled runs that collect papers (searching, visiting publisher sites, downloading PDFs); if selected, politely ask the user to choose their own GPT or Claude subscription instead. A Gemini model is fine for the summary-only writer (agy, below), which only reads PDFs that were already downloaded and verified.
     - Tell the user to pick the model themselves in the OpenBot agent settings; **Claude is recommended** for the main agent.
     - (Optional) Ask whether to delegate summary writing to the Antigravity CLI (`agy`). If yes, install `integrations/openbot/paperdesk-agy` in the same skills folder and let the user set the agy model with the `PDAGY_MODEL` environment variable (default `gemini-4-neon-high`). The main agent then only selects papers, saves PDFs, checks results and notifies.
 

@@ -58,6 +58,8 @@ Selection order:
      python scripts/browser_fetch_pdf.py login --url "<library-or-publisher-url>"
      ```
      The user signs in once in that window; subsequent runs reuse that dedicated profile via CDP.
+   - **On campus IP no sign-in is needed**, but the dedicated profile starts empty. On first use, have the user open one paywalled article in that window (`login --url "<article-url>"`) to confirm the institution's access banner and to pass any cookie consent or human check themselves.
+   - **Paywalled articles go through the browser route first.** Do not stop at open access without trying it. If you end up with an open-access or arXiv copy instead, tell the user and include the browser route's `reason` code. Repeated `no_entitlement` on campus-subscribed journals usually means the run was off the campus network.
    - Force a specific Chromium driver with `--driver chrome`, `--driver edge`, `--driver chromium`, or `--browser-path "<exe>"`.
 2. **(b) Ego Lite (`--driver ego`)**:
    - Used automatically if Ego Lite is the default browser (or selected explicitly) and the `ego-browser` CLI is on `PATH`.

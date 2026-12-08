@@ -17,14 +17,14 @@ PaperDesk intentionally has no built-in scheduler. Pairing it with an **OpenBot*
 ## 2. Which Model to Choose
 
 > [!IMPORTANT]
-> **Use your own GPT (Codex) or Claude subscription only.**
-> **Do NOT use Gemini for unattended scheduled paper collection.**
+> **Use your own GPT (Codex) or Claude subscription for the main agent.**
+> **Do NOT use Gemini for paper collection (searching, visiting publisher sites, downloading PDFs).** Using it to summarize PDFs that were already downloaded and verified is fine (see the agy section below).
 
 - **Supported models**: Your own personal **OpenAI GPT (Codex)** or **Anthropic Claude** subscription.
 - **Why**:
   - PaperDesk and its OpenBot workflow rely strictly on each user's own personal subscription (no shared accounts or proxies).
   - Unattended scheduled runs and the bundled skills (`paperdesk-handoff`, `paper-pdf-retrieval`) are designed and verified for GPT (Codex) and Claude agents.
-  - **Do not assign Gemini** to the unattended collection schedule.
+  - **Do not assign Gemini** to the main agent that runs collection. A summary-only writer sub-agent (agy) is the exception.
 
 ### Optional: delegate summary writing to agy
 
@@ -32,7 +32,7 @@ With the [`paperdesk-agy`](../integrations/openbot/paperdesk-agy/README.en.md) k
 
 - **You set both models yourself.** PaperDesk does not choose them.
 - **Main agent**: choose it in OpenBot. **Claude is recommended.**
-- **agy (writer sub-agent)**: set `PDAGY_MODEL` (default `gemini-4-neon-high`). Because the main agent re-checks and reports every result, a Gemini-family model is fine in this sub-agent role.
+- **agy (writer sub-agent)**: set `PDAGY_MODEL` (default `gemini-4-neon-high`). agy only reads and summarizes PDFs that the main agent already downloaded and verified, and it does not visit websites. Because the main agent re-checks and reports every result, a Gemini-family model is fine in this sub-agent role.
 
 ---
 
