@@ -6,6 +6,18 @@ PaperDesk의 주요 변경 사항은 [Semantic Versioning](https://semver.org/) 
 - **마이너 (`0.2.0`)**: 하위 호환을 유지하는 새 기능 추가
 - **메이저 (`1.0.0`)**: 큰 구조 변경 또는 호환성이 달라지는 변경
 
+## [0.2.1] - 2026-12-08
+
+모델 목록을 정리하고 Claude·ChatGPT·Antigravity Claude·GPT 사용량까지 AI 사용량에 표시하며, 업데이트가 끝나면 화면이 새 버전으로 자동으로 바뀌도록 한 업데이트입니다.
+
+### 수정
+- **ChatGPT 사용량**: 최신 Codex CLI에서 AI 사용량에 ChatGPT 사용량이 표시되지 않던 문제를 고쳤습니다.
+
+### 개선
+- **모델 목록 정리**: Claude Code 모델을 Claude Opus 5.5·Sonnet 5.5·Haiku 5.5처럼 버전까지 표시하고, GPT는 GPT-6.2-Sol·GPT-6.2-Astra·GPT-6.1 Terra·GPT-6-Luna만 보여 줍니다.
+- **AI 사용량 표시 확대**: 본인 Claude 구독의 5시간·주간 사용량과, Antigravity의 Claude·GPT 모델 사용량도 표시합니다.
+- **업데이트 후 화면 자동 반영**: 업데이트가 끝나면 Ctrl+R을 누르지 않아도 화면이 새 버전으로 바뀝니다. 그래도 화면이 이상하면 Ctrl+R을 누르라는 안내를 업데이트 창에 넣었습니다.
+
 ## [0.2.0] - 2026-12-08
 
 연구실/개인 모드 구분을 없애 모든 사용자가 같은 AI 질문 화면을 쓰도록 하고, Claude Code(본인 Claude 구독) 지원과 논문 그림으로 질문하기를 추가한 업데이트입니다. ChatGPT·Claude 공식 사이트 복사·붙여넣기 방식은 없앴습니다.
