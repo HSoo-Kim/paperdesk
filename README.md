@@ -114,6 +114,13 @@ PaperDesk는 앱 안에 자체 스케줄러를 두지 않고, **OpenBot과 함�
 - 서명되지 않은 패키지나 다운그레이드는 거부하며, 적용 중 오류가 나면 이전 버전으로 자동 롤백합니다.
 - 자세한 내용은 [`docs/UPDATES_AND_RELEASES.md`](docs/UPDATES_AND_RELEASES.md)를 참고하세요.
 
+**0.3.0 이하에서 업데이트가 "사용자 데이터 보호 검증 실패"로 계속 롤백되면** (열려 있는 앱 창이 적용 중에 브라우저 기록을 써서 생기는 문제로, 0.3.1에서 고쳤습니다) 한 번만 직접 바꿔 주세요.
+
+1. 트레이 아이콘을 오른쪽 클릭해 PaperDesk를 **종료**합니다.
+2. [최신 릴리스](https://github.com/HSoo-Kim/paperdesk/releases/latest)에서 `PaperDesk-<버전>-win-x64.zip`을 받습니다.
+3. 기존 앱 폴더(예: `%LOCALAPPDATA%\Programs\PaperDesk`) 안의 파일을 지우고, 압축 안 `PaperDesk` 폴더의 내용을 그 폴더에 넣습니다. 서재·메모·설정은 `%LOCALAPPDATA%\PaperDesk`에 따로 있어 그대로 남습니다.
+4. 바로가기로 PaperDesk를 다시 켭니다. 그다음 업데이트부터는 앱 안에서 그대로 받을 수 있습니다.
+
 ## 제거 (Uninstall)
 
 1. 바로가기 제거:

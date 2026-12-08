@@ -114,6 +114,13 @@ Check and apply updates from the version button at the bottom-left of the sideba
 - Unsigned bundles and downgrades are rejected; failed upgrades roll back automatically without touching user data.
 - See [`docs/UPDATES_AND_RELEASES.md`](docs/UPDATES_AND_RELEASES.md) for details.
 
+**On 0.3.0 or earlier, if an update keeps rolling back with "사용자 데이터 보호 검증 실패" (user data protection check failed)** — the open app window writes browser state during the update; fixed in 0.3.1 — switch versions by hand once:
+
+1. Right-click the tray icon and **quit** PaperDesk.
+2. Download `PaperDesk-<version>-win-x64.zip` from the [latest release](https://github.com/HSoo-Kim/paperdesk/releases/latest).
+3. Delete the files in your existing app folder (e.g. `%LOCALAPPDATA%\Programs\PaperDesk`) and copy the contents of the ZIP's `PaperDesk` folder into it. Your library, notes and settings live separately in `%LOCALAPPDATA%\PaperDesk` and stay as they are.
+4. Start PaperDesk from its shortcut. Later updates work from inside the app again.
+
 ## Uninstall
 
 1. Remove shortcuts:
