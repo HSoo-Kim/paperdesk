@@ -6,6 +6,16 @@ PaperDesk의 주요 변경 사항은 [Semantic Versioning](https://semver.org/) 
 - **마이너 (`0.2.0`)**: 하위 호환을 유지하는 새 기능 추가
 - **메이저 (`1.0.0`)**: 큰 구조 변경 또는 호환성이 달라지는 변경
 
+## [0.5.2] - 2026-12-21
+
+Antigravity 모델 메뉴를 정리한 패치 업데이트입니다. 새로 나온 Gemini Helium을 고를 수 있고, Gemini Carbon·Hydrogen과 Orchestrator는 메뉴에서 뺐습니다.
+
+### 추가
+- **Gemini Helium**: agy가 제공하는 Gemini Helium(High·XHigh·Medium·Low)을 모델 메뉴에서 고를 수 있습니다.
+
+### 변경
+- **Carbon·Hydrogen·Orchestrator 모델 제외**: Gemini Carbon·Hydrogen과 Orchestrator (Neon·Carbon)를 모델 메뉴에서 뺐습니다. 이 모델을 기본으로 골라 두었다면 Gemini Neon (High)으로 바뀝니다.
+
 ## [0.5.1] - 2026-12-09
 
 상단 통합 검색창에서 `본문` 검색 토글 버튼과 `Ctrl K`·지우기(`×`) 버튼이 겹쳐 보이던 레이아웃 오류를 고친 패치 업데이트입니다.
