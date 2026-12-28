@@ -63,8 +63,9 @@ Both screenshots use synthetic demo papers.
 | **PDF reader with figure, table & formula summaries** | Built-in offline PDF.js viewer and KaTeX math rendering. Click citations or figure/table references to jump directly to the source page and attach paragraph-level personal notes. |
 | **Paper Search & categorized saving** | Search academic papers by keyword, title, or DOI (`논문 검색`), inspect abstracts, and save PDFs directly into `<storage root>/<category>/`. |
 | **Institutional PDF download (optional)** | Asked on first launch (default: on). Downloads articles your institution subscribes to through your own signed-in browser session, strictly within your own entitlement. |
-| **Favorites, categories, calendar & folder organizer** | Pin key papers in the `즐겨찾기` sidebar tab, group by category or journal, browse by calendar date, and reconcile library categories with disk folders in `폴더 정리`. |
+| **Favorites, categories, calendar & folder organizer** | Select `Added by me` next to `Favorites` to see papers you uploaded or added from search. Combine it with categories or favorites without moving files. Group by journal, browse by calendar date, or use the folder organizer to align PDF folders with library categories. |
 | **AI Q&A ("AI와 이해하기")** | Continue per-paper conversations through your own signed-in Antigravity CLI (`agy`), Codex CLI (`codex`), or Claude Code (`claude`). No shared accounts or API-key proxy. Starting a new chat or 24 hours of inactivity disconnects the session. Codex and Claude Code may keep excerpts and messages on this PC independently of PaperDesk’s retention settings. |
+| **Finding evidence in the paper** | When the conversation and excerpts are insufficient, Codex and Claude can choose search terms or page numbers. PaperDesk returns text from the current PDF to the same session without granting file or shell access. Up to three additional model calls per question may increase usage. Translating a selection skips these lookups. |
 | **Mobile reading (optional, Tailscale)** | Off by default. Supports system-tray always-on mode, trusted device management, and read-only mobile reading over Tailscale HTTPS with QR/one-time pairing and explicit PC approval. |
 | **Signed, rollback-safe updates** | Verifies detached Ed25519 signatures from `HSoo-Kim/paperdesk` Releases, runs a pre-cutover runtime check, rolls back automatically on failure, and preserves all user data. |
 
@@ -88,7 +89,7 @@ PaperDesk intentionally has no built-in scheduler and is designed to pair with *
 
 ### Steps
 
-1. Download `PaperDesk-0.1.0-win-x64.zip` from [GitHub Releases](https://github.com/HSoo-Kim/paperdesk/releases/latest).
+1. Download `PaperDesk-<version>-win-x64.zip` from [GitHub Releases](https://github.com/HSoo-Kim/paperdesk/releases/latest).
 2. Extract it to a local folder (for example, `%LOCALAPPDATA%\Programs\PaperDesk` or `D:\Apps\PaperDesk`).
 3. Double-click `PaperDesk.exe`.
    - **Windows SmartScreen note**: `PaperDesk.exe` does not have a Windows code signature, so SmartScreen may warn on first launch. Verify that the archive came from the official release and check its SHA-256 before running it.
