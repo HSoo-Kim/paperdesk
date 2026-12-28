@@ -64,7 +64,7 @@ Both screenshots use synthetic demo papers.
 | **Paper Search & categorized saving** | Search academic papers by keyword, title, or DOI (`논문 검색`), inspect abstracts, and save PDFs directly into `<storage root>/<category>/`. |
 | **Institutional PDF download (optional)** | Asked on first launch (default: on). Downloads articles your institution subscribes to through your own signed-in browser session, strictly within your own entitlement. |
 | **Favorites, categories, calendar & folder organizer** | Pin key papers in the `즐겨찾기` sidebar tab, group by category or journal, browse by calendar date, and reconcile library categories with disk folders in `폴더 정리`. |
-| **AI Q&A ("AI와 이해하기")** | Bring your own subscription—run your own installed, logged-in official Antigravity CLI (`agy`), Codex CLI (`codex`), or Claude Code (`claude`) directly in-app. No shared accounts, no API-key proxy. |
+| **AI Q&A ("AI와 이해하기")** | Continue per-paper conversations through your own signed-in Antigravity CLI (`agy`), Codex CLI (`codex`), or Claude Code (`claude`). No shared accounts or API-key proxy. Starting a new chat or 24 hours of inactivity disconnects the session. Codex and Claude Code may keep excerpts and messages on this PC independently of PaperDesk’s retention settings. |
 | **Mobile reading (optional, Tailscale)** | Off by default. Supports system-tray always-on mode, trusted device management, and read-only mobile reading over Tailscale HTTPS with QR/one-time pairing and explicit PC approval. |
 | **Signed, rollback-safe updates** | Verifies detached Ed25519 signatures from `HSoo-Kim/paperdesk` Releases, runs a pre-cutover runtime check, rolls back automatically on failure, and preserves all user data. |
 
